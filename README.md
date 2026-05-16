@@ -9,12 +9,16 @@
 <table>
 <tr>
 <td align="center" width="50%">
-<h3><a href="demo.html">📋 Component Demo</a></h3>
+
+### [📋 Live Component Demo](https://avighnabasak.github.io/scrawl-ui/demo.html)
 Every component, every variant, live in your browser.
+
 </td>
 <td align="center" width="50%">
-<h3><a href="portfolio.html">🎨 Portfolio Template</a></h3>
+
+### [🎨 Live Portfolio Template](https://avighnabasak.github.io/scrawl-ui/portfolio.html)
 Full one-page portfolio built entirely with scrawl.
+
 </td>
 </tr>
 </table>
