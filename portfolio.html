@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maya Santos — Creative Director & Illustrator</title>
+  <link rel="stylesheet" href="scrawl.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --page-ink: #1a1512;
+      --page-bg: #fef8ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--page-bg);
+      color: var(--page-ink);
+      font-family: 'Patrick Hand', cursive;
+      overflow-x: hidden;
+    }
+
+    /* ── GLOBAL LAYOUT ─────────────────────────────────────── */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── AVAILABILITY DOT ───────────────────────────────────── */
+    @keyframes pulse {
+      0%,100% { transform:scale(1); opacity:1; }
+      50%      { transform:scale(1.5); opacity:.6; }
+    }
+    .dot-live {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(254,248,238,0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2.5px solid var(--page-ink);
+      filter: url(#sw-f1);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: var(--page-ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--page-ink);
+      text-decoration: none;
+    }
+    .nav-links a:hover { text-decoration: underline wavy currentColor 2px; }
+    .nav-avail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    /* hamburger — mobile only */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 2.5px;
+      background: var(--page-ink);
+      border-radius: 2px;
+    }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      padding: 80px 0 0;
+      background: linear-gradient(150deg, #ffd6e0 0%, #fff9c4 55%, #d8f3d8 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* left col */
+    .hero-left { padding-bottom: 0; }
+
+    .hero-kicker {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #d03060;
+      margin-bottom: 0.4rem;
+      filter: url(#sw-f1);
+    }
+    .hero-name {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(5rem, 12vw, 9.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.03em;
+      color: var(--page-ink);
+      -webkit-text-stroke: 0.02em var(--page-ink);
+      paint-order: stroke fill;
+      filter: url(#sw-f2);
+      margin-bottom: 0.6rem;
+    }
+    .hero-role {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 600;
+      color: #5a5248;
+      filter: url(#sw-f1);
+      margin-bottom: 1.6rem;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #4a4540;
+      max-width: 420px;
+      margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .hero-avail-strip {
+      margin-top: 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Caveat', cursive;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 0.5rem 1.2rem;
+      border: 2px solid var(--page-ink);
+      filter: url(#sw-f1);
+      background: rgba(255,255,255,0.6);
+    }
+
+    /* right col — polaroid cluster */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .hero-polaroid-group {
+      position: relative;
+      width: 380px;
+      height: 480px;
+    }
+    .hp { position: absolute; }
+    /* main portrait polaroid */
+    .hp-main {
+      left: 40px; bottom: 0;
+      width: 260px;
+      background: #fff;
+      padding: 10px 10px 48px;
+      box-shadow: 5px 8px 24px rgba(0,0,0,0.18);
+      transform: rotate(-1.5deg);
+      filter: url(#sw-f1);
+    }
+    .hp-main .pp {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #ffd6e0 0%, #fff9c4 40%, #d6ecff 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* top-right accent polaroid */
+    .hp-accent {
+      right: 0; top: 20px;
+      width: 170px;
+      background: #fff;
+      padding: 8px 8px 36px;
+      box-shadow: 4px 6px 16px rgba(0,0,0,0.15);
+      transform: rotate(3.5deg);
+      filter: url(#sw-f1);
+    }
+    .hp-accent .pp {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #d8f3d8 0%, #fff9c4 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* tape on polaroids */
+    .pol-tape {
+      position: absolute;
+      width: 70px; height: 22px;
+      filter: url(#sw-f1);
+      pointer-events: none;
+    }
+    .pol-tape-tl { top: -8px; left: -10px; transform: rotate(-8deg); background: rgba(247,201,72,0.55); border-top: 1px solid rgba(180,140,0,.22); border-bottom: 1px solid rgba(180,140,0,.22); }
+    .pol-tape-tr { top: -8px; right: -10px; transform: rotate(7deg);  background: rgba(240,98,146,0.42); border-top: 1px solid rgba(180,50,90,.2); border-bottom: 1px solid rgba(180,50,90,.2); }
+    .pol-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #2a2520;
+    }
+
+    /* decorative elements anchored relative to hero */
+    .hero-deco-1 { position: absolute; top: 6rem; right: 1rem; }
+    .hero-deco-2 { position: absolute; bottom: 4rem; left: 1rem; }
+    .hero-deco-3 { position: absolute; top: 3rem; left: 40%; }
+
+    /* bottom tape strip spanning full hero */
+    .hero-tape-row {
+      display: flex;
+      overflow: hidden;
+      height: 2rem;
+    }
+    .hero-tape-row .sw-washi {
+      flex: 1;
+      border-radius: 0;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────────────── */
+    .about-section {
+      background: linear-gradient(160deg, #d8f3d8 0%, #d6ecff 100%);
+      padding: 0 0 5rem;
+      position: relative;
+    }
+    .about-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* notebook left */
+    .about-notebook {
+      background: #fafef7;
+      background-image:
+        linear-gradient(90deg, transparent 3rem, rgba(231,76,60,.3) 3rem, rgba(231,76,60,.3) calc(3rem + 1.5px), transparent calc(3rem + 1.5px)),
+        repeating-linear-gradient(transparent, transparent 1.75rem, rgba(59,130,246,.16) 1.75rem, rgba(59,130,246,.16) calc(1.75rem + 1px));
+      padding: 1.2rem 1.4rem 1.4rem 4rem;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.05rem;
+      line-height: 1.75rem;
+      border: 2px solid #dde0e4;
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .about-notebook p + p { margin-top: 1.75rem; }
+    .nb-date {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #d03060;
+      margin-bottom: 0.3rem;
+    }
+
+    /* sticky stats */
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .stat-sticky {
+      background: #fff9c4;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 2px 3px 8px rgba(0,0,0,0.12);
+      filter: url(#sw-f1);
+    }
+    .stat-sticky::before { content:''; position:absolute; top:0;left:0;right:0; height:5px; background:rgba(0,0,0,0.07); }
+    .stat-num {
+      font-family: 'Bangers', cursive;
+      font-size: 3rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--page-ink);
+    }
+    .stat-label { font-family: 'Caveat', cursive; font-size: 0.9rem; font-weight: 700; color: #5a5248; margin-top: 0.1rem; }
+
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+
+    /* ── WORK ────────────────────────────────────────────────── */
+    .work-section {
+      padding: 5rem 0;
+      background: var(--page-bg);
+      background-image: radial-gradient(circle, rgba(90,82,72,0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+      position: relative;
+    }
+    .work-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .work-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .project-cell {
+      position: relative;
+    }
+    .project-card {
+      background: #fff;
+      padding: 10px 10px 48px;
+      box-shadow: 4px 6px 16px rgba(0,0,0,0.14);
+      position: relative;
+      filter: url(#sw-f1);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .project-cell:nth-child(1) .project-card { transform: rotate(-1deg);   }
+    .project-cell:nth-child(2) .project-card { transform: rotate(0.8deg);  }
+    .project-cell:nth-child(3) .project-card { transform: rotate(-0.6deg); }
+    .project-cell:nth-child(4) .project-card { transform: rotate(1.2deg);  }
+    .project-cell:nth-child(5) .project-card { transform: rotate(-1.4deg); }
+    .project-cell:nth-child(6) .project-card { transform: rotate(0.5deg);  }
+    .project-card:hover { transform: rotate(0deg) scale(1.03) !important; box-shadow: 6px 10px 24px rgba(0,0,0,0.22); }
+    .project-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      display: block;
+    }
+    .project-pin {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      width: 18px; height: 28px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .project-pin::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 3px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+    .project-pin::after {
+      content: '';
+      position: absolute;
+      top: 10px; left: 8px;
+      width: 2px; height: 18px;
+      background: linear-gradient(#ccc, #888);
+      border-radius: 1px;
+    }
+    .pin-pink::before   { background: radial-gradient(circle at 40% 35%, #ffd6e0, #e84c80); }
+    .pin-yellow::before { background: radial-gradient(circle at 40% 35%, #fff9c4, #f7c948); }
+    .pin-blue::before   { background: radial-gradient(circle at 40% 35%, #d6ecff, #5b9bd5); }
+    .pin-green::before  { background: radial-gradient(circle at 40% 35%, #d8f3d8, #4cb878); }
+    .pin-purple::before { background: radial-gradient(circle at 40% 35%, #ede6f7, #9c73c9); }
+    .pin-red::before    { background: radial-gradient(circle at 40% 35%, #fde8e5, #e85d4a); }
+    .project-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #2a2520;
+    }
+
+    /* CSS art thumbnails */
+    .t-bloom    { background: linear-gradient(145deg, #f9d0e2 0%, #c8e6c9 55%, #fff9c4 100%); }
+    .t-radius   { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 60%, #1a1a1a 100%); }
+    .t-verde    { background: linear-gradient(160deg, #a5d6a7 0%, #e8f5e9 45%, #c8e6c9 100%); }
+    .t-solstice { background: linear-gradient(135deg, #ff8a65 0%, #7b1fa2 65%, #bf360c 100%); }
+    .t-bitter   { background: linear-gradient(145deg, #5d4037 0%, #d7ccc8 55%, #efebe9 100%); }
+    .t-glow     { background: linear-gradient(135deg, #ffcc80 0%, #ef9a9a 55%, #f48fb1 100%); }
+
+    .thumb-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bangers', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 1rem;
+    }
+    .t-radius .thumb-inner   { color: #f7c948; }
+    .t-solstice .thumb-inner { color: #fff; }
+    .t-bitter .thumb-inner   { color: #efebe9; }
+
+    /* ── SERVICES ─────────────────────────────────────────────── */
+    .services-section {
+      background: linear-gradient(135deg, #ffd6e0 0%, #fce4ed 50%, #fff9c4 100%);
+      padding: 0 0 5rem;
+      position: relative;
+    }
+    .services-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 0;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .service-index {
+      position: relative;
+    }
+    /* washi tape across each service card top */
+    .service-washi {
+      display: block;
+      height: 1.8rem;
+      width: calc(100% + 16px);
+      margin: 0 -8px;
+      filter: url(#sw-f1);
+      pointer-events: none;
+      border-top: 1.5px solid rgba(0,0,0,0.12);
+      border-bottom: 1.5px solid rgba(0,0,0,0.12);
+    }
+    .svc-name {
+      font-family: 'Bangers', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      margin: 0.8rem 0 0.5rem;
+      filter: url(#sw-f1);
+    }
+    .svc-price {
+      margin-top: 1.2rem;
+    }
+    .svc-list {
+      list-style: none;
+      margin-top: 0.8rem;
+      font-size: 0.98rem;
+      color: #4a4540;
+    }
+    .svc-list li { padding: 0.22rem 0; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .svc-list li::before { content: '→'; color: #d03060; font-family: 'Permanent Marker', cursive; flex-shrink: 0; }
+
+    /* ── PROCESS ──────────────────────────────────────────────── */
+    .process-section {
+      padding: 5rem 0;
+      background: var(--page-bg);
+      position: relative;
+    }
+    .process-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .process-sticky {
+      position: sticky;
+      top: 80px;
+    }
+    .process-receipt {
+      max-width: 340px;
+    }
+    .receipt-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #ccc;
+    }
+    .receipt-step:last-of-type { border-bottom: none; }
+    .receipt-step-num {
+      font-weight: bold;
+      font-size: 1rem;
+      min-width: 1.5rem;
+    }
+    .receipt-step-name { flex: 1; }
+    .receipt-step-tag {
+      font-size: 0.75rem;
+      opacity: 0.55;
+      white-space: nowrap;
+    }
+    .process-detail {
+      padding: 1.2rem 0;
+      border-bottom: 2px dashed rgba(42,37,32,0.15);
+    }
+    .process-detail:last-child { border-bottom: none; }
+    .pd-step {
+      font-family: 'Bangers', cursive;
+      font-size: 4rem;
+      line-height: 1;
+      opacity: 0.1;
+      float: left;
+      margin-right: 1rem;
+      margin-top: -0.2rem;
+      filter: url(#sw-f1);
+    }
+    .pd-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+      filter: url(#sw-f1);
+    }
+    .pd-text { font-size: 1rem; line-height: 1.7; color: #5a5248; }
+
+    /* ── TESTIMONIALS ─────────────────────────────────────────── */
+    .testimonials-section {
+      background: linear-gradient(135deg, #fff9c4 0%, #fffde7 100%);
+      padding: 0 0 5rem;
+      position: relative;
+    }
+    .testimonials-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 0;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-top: 3rem;
+    }
+    .testi-card {
+      padding: 1.4rem 1.4rem 1.8rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      line-height: 1.55;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.12);
+      filter: url(#sw-f1);
+    }
+    .testi-card::before { content:''; position:absolute; top:0;left:0;right:0; height:5px; background:rgba(0,0,0,0.07); }
+    .testi-quote { margin-bottom: 1rem; }
+    .testi-quote::before {
+      content: '\201C';
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      line-height: 0;
+      vertical-align: -0.55rem;
+      color: rgba(42,37,32,0.25);
+      margin-right: 2px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .testi-name { font-weight: 700; font-size: 1rem; }
+    .testi-role { font-size: 0.82rem; opacity: 0.7; }
+    .testi-rating { margin-bottom: 0.8rem; }
+
+    /* ── CONTACT ──────────────────────────────────────────────── */
+    .contact-section {
+      padding: 5rem 0 6rem;
+      background: linear-gradient(135deg, #d6ecff 0%, #ede6f7 55%, #ffd6e0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .contact-star {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+    .contact-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+      filter: url(#sw-f2);
+      margin-bottom: 1rem;
+    }
+    .contact-sub {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #4a4540;
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+    .contact-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--page-ink);
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      border: 2px solid var(--page-ink);
+      filter: url(#sw-f1);
+      background: rgba(255,255,255,0.5);
+    }
+    .social-link:hover { background: rgba(255,255,255,0.85); }
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--page-ink);
+      color: #fef8ee;
+      padding: 1.4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-family: 'Caveat', cursive;
+      font-size: 0.98rem;
+      filter: url(#sw-f1);
+    }
+    .site-footer a { color: #fff9c4; text-decoration: none; }
+
+    /* ── SECTION TITLES (shared) ──────────────────────────────── */
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'Caveat', cursive;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      opacity: 0.65;
+    }
+    .section-heading {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+      filter: url(#sw-f2);
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: #5a5248;
+    }
+
+    /* ── TORN DIVIDERS ────────────────────────────────────────── */
+    .torn-above { position: relative; margin-top: -18px; z-index: 1; }
+    .torn-above::before {
+      content: '';
+      position: absolute;
+      top: -18px; left: 0; right: 0; height: 20px;
+      background: inherit;
+      clip-path: polygon(
+        0 100%, 1.2% 25%, 2.4% 92%, 3.6% 12%, 4.8% 95%, 6% 18%,
+        7.2% 82%, 8.4% 5%,  9.6% 90%, 10.8% 22%, 12% 95%,
+        13.2% 10%, 14.4% 78%, 15.6% 15%, 16.8% 92%, 18% 28%,
+        19.2% 100%, 20.4% 20%, 21.6% 85%, 22.8% 8%, 24% 92%,
+        25.2% 22%, 26.4% 78%, 27.6% 12%, 28.8% 95%, 30% 28%,
+        31.2% 82%, 32.4% 10%, 33.6% 100%, 34.8% 18%, 36% 88%,
+        37.2% 5%,  38.4% 95%, 39.6% 22%, 40.8% 72%, 42% 12%,
+        43.2% 100%, 44.4% 28%, 45.6% 82%, 46.8% 10%, 48% 95%,
+        49.2% 18%, 50.4% 80%, 51.6% 8%,  52.8% 92%, 54% 25%,
+        55.2% 100%, 56.4% 20%, 57.6% 85%, 58.8% 10%, 60% 95%,
+        61.2% 22%, 62.4% 75%, 63.6% 12%, 64.8% 100%, 66% 28%,
+        67.2% 82%, 68.4% 8%,  69.6% 92%, 70.8% 18%, 72% 88%,
+        73.2% 10%, 74.4% 95%, 75.6% 25%, 76.8% 78%, 78% 12%,
+        79.2% 100%, 80.4% 22%, 81.6% 80%, 82.8% 10%, 84% 95%,
+        85.2% 20%, 86.4% 82%, 87.6% 8%,  88.8% 92%, 90% 28%,
+        91.2% 75%, 92.4% 12%, 93.6% 100%, 94.8% 22%, 96% 85%,
+        97.2% 10%, 98.4% 95%, 100% 30%, 100% 0, 0 0
+      );
+      pointer-events: none;
+    }
+
+    /* ── MOBILE ───────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner          { grid-template-columns: 1fr; }
+      .hero-right          { display: none; }
+      .about-inner         { grid-template-columns: 1fr; }
+      .work-grid           { grid-template-columns: repeat(2, 1fr); }
+      .services-grid       { grid-template-columns: 1fr; max-width: 420px; }
+      .process-inner       { grid-template-columns: 1fr; }
+      .process-sticky      { position: static; }
+      .testimonials-grid   { grid-template-columns: 1fr; max-width: 420px; }
+      .contact-inner       { grid-template-columns: 1fr; }
+      .contact-star        { display: none; }
+      .nav-links, .nav-avail { display: none; }
+      .nav-toggle          { display: flex; }
+    }
+
+    @media (max-width: 560px) {
+      .work-grid           { grid-template-columns: 1fr; max-width: 380px; margin-left: auto; margin-right: auto; }
+      .hero-name           { font-size: 4.5rem; }
+      .section-heading     { font-size: 2.8rem; }
+    }
+
+    /* mobile nav open state */
+    body.nav-open .nav-links,
+    body.nav-open .nav-avail  { display: flex; }
+    body.nav-open .site-nav .nav-inner { flex-wrap: wrap; height: auto; padding: 0.8rem 1.5rem; gap: 0.8rem; }
+    body.nav-open .nav-links { flex-direction: column; width: 100%; gap: 0.6rem; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">maya.</a>
+    <ul class="nav-links">
+      <li><a href="#work">work</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#services">services</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <div class="nav-avail">
+      <span class="dot-live"></span>
+      taking Q3 projects
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+
+  <!-- corner sticker decorations — anchored, not scattered -->
+  <div class="hero-deco-1">
+    <div data-sticker="sparkles" data-color="var(--sw-yellow)" data-size="56px" style="transform:rotate(12deg)"></div>
+  </div>
+  <div class="hero-deco-2">
+    <div data-sticker="burst" data-color="var(--sw-pink)" data-size="64px" style="transform:rotate(-8deg)"></div>
+  </div>
+  <div class="hero-deco-3">
+    <span class="sw-speech-bubble sw-speech-bubble-yellow" style="font-family:'Caveat',cursive;font-size:0.95rem;font-weight:700;white-space:nowrap">
+      open for work! ✦
+    </span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-kicker">hi, i'm</div>
+
+      <h1 class="hero-name">Maya<br>Santos</h1>
+
+      <p class="hero-role">Creative Director &amp; Illustrator — Los Angeles</p>
+
+      <p class="hero-desc">
+        I build brand identities that feel like they were made by a human,
+        not a template. Tactile, intentional, a little weird.
+        Seven years making indie brands look unforgettable.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#work" class="sw-btn sw-btn-filled sw-btn-lg">
+          <span data-icon="image" style="width:20px;height:20px;display:inline-block;vertical-align:middle;margin-right:6px"></span>
+          view work
+        </a>
+        <a href="#contact" class="sw-btn sw-btn-lg">
+          <span data-icon="mail" style="width:20px;height:20px;display:inline-block;vertical-align:middle;margin-right:6px"></span>
+          say hello
+        </a>
+      </div>
+
+      <div class="hero-badges">
+        <span class="sw-badge sw-color-pink">Brand Identity</span>
+        <span class="sw-badge sw-color-yellow">Illustration</span>
+        <span class="sw-badge sw-color-green">Packaging</span>
+        <span class="sw-badge sw-color-blue">Editorial</span>
+      </div>
+
+      <div class="hero-avail-strip">
+        <span class="dot-live"></span>
+        Currently booking Q3 2024 — 1 spot left
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-polaroid-group">
+
+        <!-- main portrait polaroid -->
+        <div class="hp hp-main">
+          <div class="pol-tape pol-tape-tl"></div>
+          <div class="pol-tape pol-tape-tr"></div>
+          <div class="pp">
+            <div style="text-align:center">
+              <div data-sticker="flower" data-color="var(--sw-pink)" data-size="80px" style="margin:0 auto 8px"></div>
+              <div style="font-family:'Bangers',cursive;font-size:1.3rem;letter-spacing:0.04em">maya ✦</div>
+            </div>
+          </div>
+          <div class="pol-label" style="font-family:'Caveat',cursive;font-size:0.95rem;font-weight:700;height:48px">
+            echo park, LA
+          </div>
+        </div>
+
+        <!-- accent polaroid top-right -->
+        <div class="hp hp-accent">
+          <div class="pp">
+            <div data-sticker="star" data-color="var(--sw-yellow)" data-size="52px"></div>
+          </div>
+          <div class="pol-label" style="font-family:'Caveat',cursive;font-size:0.85rem;font-weight:700;height:36px">
+            bloom tea co.
+          </div>
+        </div>
+
+        <!-- arc text label below cluster -->
+        <div style="position:absolute;bottom:-20px;left:50%;transform:translateX(-50%)">
+          <span
+            data-arc-text="creative director · illustrator ✦"
+            data-arc-radius="130"
+            data-arc-size="13px"
+            data-arc-font="'Caveat', cursive"
+            data-arc-color="#d03060"
+            style="filter:url(#sw-f1)">creative director · illustrator ✦</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- full-width washi tape strip at hero bottom -->
+  <div class="hero-tape-row" style="margin-top:3rem">
+    <div class="sw-washi sw-washi-pink sw-washi-stripes" style="flex:2"></div>
+    <div class="sw-washi sw-washi-yellow sw-washi-dots"></div>
+    <div class="sw-washi sw-washi-blue sw-washi-hatch" style="flex:1.5"></div>
+    <div class="sw-washi sw-washi-green sw-washi-zigzag"></div>
+    <div class="sw-washi sw-washi-purple sw-washi-stripes" style="flex:0.8"></div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────── -->
+<section class="about-section torn-above" id="about">
+  <div class="about-inner">
+
+    <!-- left: spiral-bound notebook -->
+    <div>
+      <div class="sw-tape-strip sw-tape-strip-green" style="transform:rotate(-1deg);margin-bottom:0.8rem">about me</div>
+
+      <div class="sw-spiral-binding about-notebook sw-shadow" style="padding-top:3.5rem">
+        <div class="nb-date">May 16, 2024 — sketchbook vol.07</div>
+        <p>
+          I grew up cutting up magazines at my kitchen table, assembling them into
+          something that felt more <em>true</em>. That same impulse — to take things
+          apart and put them back together with intention — is still what drives
+          my work today.
+        </p>
+        <p>
+          These days I run a small studio in Echo Park, working with indie brands,
+          musicians, and small businesses who want their visuals to feel tactile
+          and made by a human. I believe good design should look like a person made it.
+        </p>
+        <p>
+          When I'm not designing: thrift-hunting for risograph prints,
+          growing tomatoes on my fire escape, watching reality TV unironically.
+        </p>
+      </div>
+
+      <div class="about-tags" style="margin-top:1.2rem">
+        <span class="sw-badge sw-color-yellow">
+          <span data-icon="map-pin" style="width:13px;height:13px;vertical-align:middle;margin-right:3px;display:inline-block"></span>
+          Los Angeles, CA
+        </span>
+        <span class="sw-badge sw-color-pink">
+          <span data-icon="coffee" style="width:13px;height:13px;vertical-align:middle;margin-right:3px;display:inline-block"></span>
+          oat latte only
+        </span>
+        <span class="sw-badge sw-color-blue">
+          <span data-icon="music" style="width:13px;height:13px;vertical-align:middle;margin-right:3px;display:inline-block"></span>
+          indie &amp; lofi
+        </span>
+        <span class="sw-badge sw-color-green">
+          <span data-icon="palette" style="width:13px;height:13px;vertical-align:middle;margin-right:3px;display:inline-block"></span>
+          risograph
+        </span>
+      </div>
+    </div>
+
+    <!-- right: stats on sticky notes -->
+    <div>
+      <div class="sw-tape-strip" style="transform:rotate(1deg);margin-bottom:0.8rem">by the numbers</div>
+
+      <div class="about-stats">
+        <div class="stat-sticky">
+          <div class="stat-num">47+</div>
+          <div class="stat-label">projects shipped</div>
+        </div>
+        <div class="stat-sticky sw-sticky-pink">
+          <div class="stat-num">7</div>
+          <div class="stat-label">years in the field</div>
+        </div>
+        <div class="stat-sticky sw-sticky-blue">
+          <div class="stat-num">3</div>
+          <div class="stat-label">awards (cool ones)</div>
+        </div>
+        <div class="stat-sticky sw-sticky-green">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">made by hand</div>
+        </div>
+      </div>
+
+      <div class="sw-sticky sw-sticky-lined" style="margin-top:1.5rem">
+        <strong style="font-family:'Permanent Marker',cursive;display:block;margin-bottom:0.3rem">what clients say:</strong>
+        <span style="font-family:'Caveat',cursive;font-size:1.1rem">"working with maya felt like collaborating with a friend who happened to be insanely talented."</span>
+        <div style="font-family:'Caveat',cursive;font-size:0.88rem;opacity:0.65;margin-top:0.3rem">— dev mehta, radius records</div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <div
+          data-arc-text="echo park studio · est. 2017 ·"
+          data-arc-radius="110"
+          data-arc-size="14px"
+          data-arc-font="'Caveat', cursive"
+          data-arc-color="#4a4540"
+          style="filter:url(#sw-f1)">echo park studio · est. 2017 ·</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORK ───────────────────────────────────────────────────── -->
+<section class="work-section sw-torn-top" id="work">
+  <div class="work-header">
+    <div class="section-eyebrow">selected projects</div>
+    <h2 class="section-heading">the good stuff</h2>
+    <p class="section-sub">brand identity · packaging · illustration · editorial</p>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- 01 Bloom Tea -->
+    <div class="project-cell">
+      <div class="project-pin pin-pink"></div>
+      <div class="project-card">
+        <div class="project-img t-bloom">
+          <div class="thumb-inner">
+            <div>
+              <div data-sticker="flower" data-color="#388e3c" data-size="50px" style="margin:0 auto 6px"></div>
+              <div style="font-size:1.2rem;color:#2a2520">bloom tea co.</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-caption">
+          <span>Bloom Tea Co.</span>
+          <span class="sw-badge sw-color-pink" style="font-size:0.7rem">packaging</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Radius Records -->
+    <div class="project-cell">
+      <div class="project-pin pin-yellow"></div>
+      <div class="project-card">
+        <div class="project-img t-radius">
+          <div class="thumb-inner">
+            <div>
+              <div data-sticker="lightning" data-color="#f7c948" data-size="50px" style="margin:0 auto 6px"></div>
+              <div>radius records</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-caption">
+          <span>Radius Records</span>
+          <span class="sw-badge sw-color-yellow" style="font-size:0.7rem">identity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Verde Vida -->
+    <div class="project-cell">
+      <div class="project-pin pin-green"></div>
+      <div class="project-card">
+        <div class="project-img t-verde">
+          <div class="thumb-inner">
+            <div>
+              <div data-sticker="flower" data-color="#2e7d32" data-size="50px" style="margin:0 auto 6px"></div>
+              <div style="color:#1b5e20;font-size:1.2rem">verde vida</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-caption">
+          <span>Verde Vida</span>
+          <span class="sw-badge sw-color-green" style="font-size:0.7rem">fashion</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Solstice Zine -->
+    <div class="project-cell">
+      <div class="project-pin pin-purple"></div>
+      <div class="project-card">
+        <div class="project-img t-solstice">
+          <div class="thumb-inner">
+            <div>
+              <div data-sticker="star" data-color="#fff" data-size="50px" style="margin:0 auto 6px"></div>
+              <div>solstice zine</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-caption">
+          <span>Solstice Zine</span>
+          <span class="sw-badge sw-color-purple" style="font-size:0.7rem">editorial</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 Bittersweet Café -->
+    <div class="project-cell">
+      <div class="project-pin pin-red"></div>
+      <div class="project-card">
+        <div class="project-img t-bitter">
+          <div class="thumb-inner">
+            <div>
+              <div data-sticker="cloud" data-color="#d7ccc8" data-size="50px" style="margin:0 auto 6px"></div>
+              <div>bittersweet café</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-caption">
+          <span>Bittersweet Café</span>
+          <span class="sw-badge" style="font-size:0.7rem">branding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 Glow Up Studio -->
+    <div class="project-cell">
+      <div class="project-pin pin-pink"></div>
+      <div class="project-card">
+        <div class="project-img t-glow">
+          <div class="thumb-inner">
+            <div>
+              <div data-sticker="heart" data-color="#e91e8c" data-size="50px" style="margin:0 auto 6px"></div>
+              <div style="color:#4a1a2a;font-size:1.2rem">glow up studio</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-caption">
+          <span>Glow Up Studio</span>
+          <span class="sw-badge sw-color-pink" style="font-size:0.7rem">wellness</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:3rem">
+    <a href="#contact" class="sw-btn sw-btn-lg">
+      <span data-icon="mail" style="width:18px;height:18px;display:inline-block;vertical-align:middle;margin-right:6px"></span>
+      let's work together
+    </a>
+  </div>
+</section>
+
+<!-- ── SERVICES ──────────────────────────────────────────────── -->
+<section class="services-section torn-above" id="services">
+  <div class="services-inner">
+    <div class="sw-tape-strip sw-tape-strip-pink" style="transform:rotate(-1deg);margin-bottom:0.8rem">what i do</div>
+    <h2 class="section-heading">services</h2>
+    <p class="section-sub">strategy → design → production-ready files, start to finish</p>
+
+    <div class="services-grid">
+
+      <div class="service-index">
+        <div class="sw-index-card sw-shadow">
+          <div class="service-washi sw-washi-yellow sw-washi-dots"></div>
+          <div class="svc-name" style="margin-top:1rem">Brand Identity</div>
+          <p style="font-size:0.98rem;color:#4a4540;line-height:1.65;margin-top:0.4rem">
+            Full visual systems. Logo, color, type, guidelines.
+            Built for brands that feel like a person, not a template.
+          </p>
+          <ul class="svc-list">
+            <li>Logo design + variations</li>
+            <li>Color &amp; type systems</li>
+            <li>Brand guidelines doc</li>
+            <li>Social + print assets</li>
+          </ul>
+          <div class="svc-price">
+            <span class="sw-badge sw-color-green">from $3,200</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-index">
+        <div class="sw-index-card sw-shadow">
+          <div class="service-washi sw-washi-pink sw-washi-stripes"></div>
+          <div class="svc-name" style="margin-top:1rem">Illustration</div>
+          <p style="font-size:0.98rem;color:#4a4540;line-height:1.65;margin-top:0.4rem">
+            Hand-drawn characters, editorial pieces, and spot illo
+            that make your content impossible to scroll past.
+          </p>
+          <ul class="svc-list">
+            <li>Character &amp; mascot design</li>
+            <li>Editorial illustration</li>
+            <li>Pattern &amp; surface design</li>
+            <li>Spot illustrations</li>
+          </ul>
+          <div class="svc-price">
+            <span class="sw-badge sw-color-pink">from $850</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-index">
+        <div class="sw-index-card sw-shadow">
+          <div class="service-washi sw-washi-blue"></div>
+          <div class="svc-name" style="margin-top:1rem">Packaging</div>
+          <p style="font-size:0.98rem;color:#4a4540;line-height:1.65;margin-top:0.4rem">
+            Packaging design that earns the shelf — and the re-gram.
+            Concept to print-ready dielines.
+          </p>
+          <ul class="svc-list">
+            <li>Structural + surface design</li>
+            <li>Retail &amp; DTC packaging</li>
+            <li>Print production files</li>
+            <li>Label &amp; box design</li>
+          </ul>
+          <div class="svc-price">
+            <span class="sw-badge sw-color-blue">from $2,400</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ────────────────────────────────────────────────── -->
+<section class="process-section sw-torn-top" id="process">
+  <div class="process-inner">
+
+    <div class="process-sticky">
+      <div class="sw-tape-strip" style="transform:rotate(1.5deg);margin-bottom:1rem">how it works</div>
+      <h2 class="section-heading" style="font-size:3.5rem">my process</h2>
+      <p style="font-family:'Caveat',cursive;font-size:1.1rem;color:#5a5248;margin-top:0.8rem;line-height:1.6">
+        No templates. No stock vibes. Every project starts
+        from scratch and gets built with you.
+      </p>
+
+      <!-- receipt summary -->
+      <div class="sw-receipt sw-shadow process-receipt" style="margin-top:2rem">
+        <div class="sw-receipt-title">MAYA SANTOS STUDIO</div>
+        <hr class="sw-receipt-line">
+        <div class="receipt-step">
+          <span class="receipt-step-num">01</span>
+          <span class="receipt-step-name">Discovery</span>
+          <span class="receipt-step-tag">45 min</span>
+        </div>
+        <div class="receipt-step">
+          <span class="receipt-step-num">02</span>
+          <span class="receipt-step-name">Research + Moodboard</span>
+          <span class="receipt-step-tag">1 wk</span>
+        </div>
+        <div class="receipt-step">
+          <span class="receipt-step-num">03</span>
+          <span class="receipt-step-name">Design + Iteration</span>
+          <span class="receipt-step-tag">2–3 wk</span>
+        </div>
+        <div class="receipt-step">
+          <span class="receipt-step-num">04</span>
+          <span class="receipt-step-name">Handoff + Launch</span>
+          <span class="receipt-step-tag">forever</span>
+        </div>
+        <hr class="sw-receipt-line">
+        <div class="sw-receipt-total">
+          <span>RESULT</span><span>something great</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="process-detail">
+        <div class="pd-step">01</div>
+        <div class="pd-title">Discovery Call</div>
+        <p class="pd-text">We hop on a 45-minute call. I ask weird questions — "if your brand were a song, what would it sound like?" — and actually listen. No pitch deck, no upsell. Just figuring out what you actually need.</p>
+      </div>
+      <div class="process-detail">
+        <div class="pd-step">02</div>
+        <div class="pd-title">Research &amp; Moodboarding</div>
+        <p class="pd-text">I go deep on your industry, competitors, and audience. Then I build a moodboard that shows three distinct creative directions. You pick one, we go.</p>
+      </div>
+      <div class="process-detail">
+        <div class="pd-step">03</div>
+        <div class="pd-title">Design &amp; Iteration</div>
+        <p class="pd-text">I go heads-down and come back with a full first round — not just concepts, but a built-out system you can actually react to. Two rounds of revision included.</p>
+      </div>
+      <div class="process-detail">
+        <div class="pd-step">04</div>
+        <div class="pd-title">Handoff &amp; Beyond</div>
+        <p class="pd-text">Organized, production-ready files plus a usage guide your whole team can follow. I stick around 30 days post-launch for small questions — no extra charge.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+<section class="testimonials-section torn-above" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="sw-tape-strip sw-tape-strip-mint" style="transform:rotate(-0.5deg);margin-bottom:0.6rem">kind words</div>
+    <h2 class="section-heading">what people say</h2>
+
+    <div class="testimonials-grid">
+
+      <div class="testi-card sw-sticky sw-sticky-lined sw-tilt-l">
+        <div class="testi-rating">
+          <div class="sw-rating sw-rating-sm" style="display:inline-flex">
+            <span class="sw-rating-num">9</span>
+          </div>
+        </div>
+        <p class="testi-quote">Maya got us in a way no other studio did. The bloom tea packaging sold out in 3 weeks — our customers literally said the box was "too pretty to recycle."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#f06292">JL</div>
+          <div>
+            <div class="testi-name">Jess Lin</div>
+            <div class="testi-role">Founder, Bloom Tea Co.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card sw-sticky sw-sticky-blue">
+        <div class="testi-rating">
+          <div class="sw-rating sw-rating-sm sw-rating-blue" style="display:inline-flex">
+            <span class="sw-rating-num">10</span>
+          </div>
+        </div>
+        <p class="testi-quote">Working with Maya felt like collaborating with a friend who happened to be insanely talented. She pushed back on ideas that weren't right and that made the final work so much better.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#7986cb">DM</div>
+          <div>
+            <div class="testi-name">Dev Mehta</div>
+            <div class="testi-role">A&amp;R Director, Radius Records</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card sw-sticky sw-sticky-pink sw-tilt-r">
+        <div class="testi-rating">
+          <div class="sw-rating sw-rating-sm sw-rating-pink" style="display:inline-flex">
+            <span class="sw-rating-num">9.5</span>
+          </div>
+        </div>
+        <p class="testi-quote">We needed something earthy but editorial. Maya nailed it in round one — which honestly never happens. The Verde Vida identity got us coverage we'd never had before.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#66bb6a">SR</div>
+          <div>
+            <div class="testi-name">Sofia Reyes</div>
+            <div class="testi-role">Creative Director, Verde Vida</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────────────── -->
+<section class="contact-section sw-torn-top" id="contact">
+
+  <!-- corner stickers — anchored to section corners -->
+  <div style="position:absolute;top:2rem;left:2rem;pointer-events:none">
+    <div data-sticker="star" data-color="var(--sw-yellow)" data-size="40px" style="transform:rotate(-15deg)"></div>
+  </div>
+  <div style="position:absolute;top:2rem;right:2rem;pointer-events:none">
+    <div data-sticker="heart" data-color="var(--sw-pink)" data-size="32px" style="transform:rotate(10deg)"></div>
+  </div>
+  <div style="position:absolute;bottom:4rem;left:2rem;pointer-events:none">
+    <div data-sticker="sparkles" data-color="var(--sw-green)" data-size="44px" style="transform:rotate(8deg)"></div>
+  </div>
+  <div style="position:absolute;bottom:3rem;right:2rem;pointer-events:none">
+    <div data-sticker="burst" data-color="var(--sw-purple)" data-size="48px" style="transform:rotate(-12deg)"></div>
+  </div>
+
+  <div class="contact-inner">
+
+    <!-- starburst -->
+    <div class="contact-star">
+      <div class="sw-starburst sw-starburst-2xl sw-starburst-pink sw-wobble">
+        let's<br>make<br>stuff!
+      </div>
+    </div>
+
+    <!-- details -->
+    <div>
+      <div class="sw-tape-strip sw-tape-strip-blue" style="transform:rotate(-1deg);margin-bottom:0.8rem">new project?</div>
+      <h2 class="contact-title">let's<br>make<br>something.</h2>
+      <p class="contact-sub">
+        I take on 2–3 projects per quarter. Currently booking for
+        <strong>Q3 2024</strong>. Drop me a line — let's see if we're a fit.
+      </p>
+
+      <div class="contact-cta">
+        <a href="mailto:maya@mayasantos.co" class="sw-btn sw-btn-filled sw-btn-lg">
+          <span data-icon="mail" style="width:20px;height:20px;display:inline-block;vertical-align:middle;margin-right:6px"></span>
+          maya@mayasantos.co
+        </a>
+        <a href="#" class="sw-btn sw-btn-lg">
+          <span data-icon="download" style="width:20px;height:20px;display:inline-block;vertical-align:middle;margin-right:6px"></span>
+          rate card
+        </a>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link">
+          <span data-icon="instagram" style="width:18px;height:18px;display:inline-block;vertical-align:middle"></span>
+          @mayasantos
+        </a>
+        <a href="#" class="social-link">
+          <span data-icon="twitter" style="width:18px;height:18px;display:inline-block;vertical-align:middle"></span>
+          @mayasdesigns
+        </a>
+        <a href="#" class="social-link">
+          <span data-icon="linkedin" style="width:18px;height:18px;display:inline-block;vertical-align:middle"></span>
+          linkedin
+        </a>
+        <a href="#" class="social-link">
+          <span data-icon="globe" style="width:18px;height:18px;display:inline-block;vertical-align:middle"></span>
+          mayasantos.co
+        </a>
+      </div>
+
+      <div style="margin-top:2rem">
+        <div class="sw-receipt sw-shadow" style="max-width:320px">
+          <div class="sw-receipt-title">AVAILABILITY 2024</div>
+          <hr class="sw-receipt-line">
+          <div class="sw-receipt-row"><span>Q1 Jan–Mar</span><span>✓ CLOSED</span></div>
+          <div class="sw-receipt-row"><span>Q2 Apr–Jun</span><span>✓ CLOSED</span></div>
+          <div class="sw-receipt-row" style="font-weight:bold;color:#d03060"><span>Q3 Jul–Sep</span><span>★ 1 SPOT</span></div>
+          <div class="sw-receipt-row"><span>Q4 Oct–Dec</span><span>— TBA</span></div>
+          <hr class="sw-receipt-line">
+          <div style="text-align:center;font-size:0.75rem;opacity:0.5">apply via email · reviewed weekly</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <span>© 2024 Maya Santos Studio — Echo Park, LA</span>
+  <span style="font-family:'Bangers',cursive;font-size:1.05rem;letter-spacing:0.04em">
+    made with
+    <span data-sticker="heart" data-color="#f06292" data-size="18px" style="display:inline-block;vertical-align:middle;margin:0 3px"></span>
+    &amp; <a href="https://github.com/scrawl-ui/scrawl">scrawl</a>
+  </span>
+  <a href="#" style="opacity:0.55;font-size:0.9rem">back to top ↑</a>
+</footer>
+
+<script src="scrawl.js"></script>
+<script src="icons.js"></script>
+<script>
+  // mobile nav toggle
+  document.getElementById('nav-toggle').addEventListener('click', function() {
+    document.body.classList.toggle('nav-open');
+  });
+</script>
+</body>
+</html>

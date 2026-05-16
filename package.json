@@ -1,0 +1,14 @@
+{
+  "name": "scrawl-ui",
+  "version": "0.1.0",
+  "description": "A handmade UI design system — wobbly borders, crayon colors, and doodle stickers for your website",
+  "main": "scrawl.js",
+  "style": "scrawl.css",
+  "files": ["scrawl.css", "scrawl.js"],
+  "keywords": ["css", "ui", "design-system", "hand-drawn", "handmade", "doodle", "sketch", "illustration"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scrawl-ui/scrawl"
+  }
+}

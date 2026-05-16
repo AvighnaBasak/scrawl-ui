@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>scrawl — handmade UI for the web</title>
+  <link rel="stylesheet" href="scrawl.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-color: #fef9f0;
+      background-image:
+        linear-gradient(rgba(90,82,72,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,82,72,0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #2a2520;
+      overflow-x: hidden;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(4rem, 14vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: #2a2520;
+      filter: url(#sw-f2);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 600;
+      color: #5a5248;
+      margin-bottom: 2rem;
+      filter: url(#sw-f1);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .install-box {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.95rem;
+      background: white;
+      border: 2.5px solid #2a2520;
+      border-radius: 8px;
+      padding: 0.5em 1em;
+      filter: url(#sw-f1);
+      letter-spacing: 0.02em;
+      color: #5a5248;
+      position: relative;
+    }
+
+    .install-box code {
+      color: #e85d4a;
+      font-family: inherit;
+    }
+
+    /* floating stickers around hero */
+    .hero-deco {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    /* ---- SECTIONS ---- */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+      filter: url(#sw-f1);
+    }
+
+    .section-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: #5a5248;
+      margin-bottom: 2rem;
+    }
+
+    .wavy-rule {
+      border: none;
+      height: 4px;
+      background: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6'%3E%3Cpath d='M0 3 C20 1 40 5 60 3 C80 1 100 5 120 3' stroke='%232a2520' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+      background-size: 120px 6px;
+      margin: 0 0 3rem;
+      opacity: 0.2;
+    }
+
+    /* ---- FEATURE CARDS ---- */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .feature-icon {
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card p {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #5a5248;
+    }
+
+    /* ---- COLOR PALETTE ---- */
+    .palette-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      filter: url(#sw-f2);
+    }
+
+    .swatch-dot {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      border: 2.5px solid #2a2520;
+    }
+
+    .swatch-name {
+      font-family: 'Caveat', cursive;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ---- COMPONENT DEMOS ---- */
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .demo-label {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      color: #5a5248;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .demo-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* ---- WOBBLE SHOWCASE ---- */
+    .wobble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .wobble-card {
+      background: white;
+      border: 2.5px solid #2a2520;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+    }
+
+    .wobble-card .num {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .wobble-card .lbl {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      color: #5a5248;
+    }
+
+    /* ---- STICKER GRID ---- */
+    .sticker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .sticker-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sticker-item span {
+      font-family: 'Caveat', cursive;
+      font-size: 0.78rem;
+      color: #5a5248;
+      text-align: center;
+    }
+
+    /* ---- EXAMPLE PROFILE ---- */
+    .profile-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fef9f0;
+      border: 3px solid #2a2520;
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      filter: url(#sw-f2);
+    }
+
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #2a2520;
+      background: #e85d4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .profile-name {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-role {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: #5a5248;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .profile-bio {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #3a3530;
+      margin-bottom: 1.25rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .profile-links {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    /* ---- CODE BLOCKS ---- */
+    .code-block {
+      background: #2a2520;
+      border: 2.5px solid #2a2520;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      position: relative;
+      filter: url(#sw-f1);
+      overflow-x: auto;
+    }
+
+    .code-block pre {
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #fef9f0;
+      margin: 0;
+    }
+
+    .code-block .kw  { color: #f7c948; }
+    .code-block .st  { color: #f06292; }
+    .code-block .cm  { color: #8a8278; }
+    .code-block .fn  { color: #5b9bd5; }
+    .code-block .tg  { color: #4cb878; }
+    .code-block .at  { color: #ffab91; }
+
+    .code-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: -2.5px;
+    }
+
+    .code-tab {
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      padding: 0.3em 0.9em;
+      background: #fef9f0;
+      border: 2.5px solid #2a2520;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      filter: url(#sw-f1);
+      font-weight: 700;
+    }
+
+    .code-tab.active {
+      background: #2a2520;
+      color: #fef9f0;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem 4rem;
+      border-top: none;
+    }
+
+    footer p {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: #8a8278;
+    }
+
+    /* ---- SCROLLBAR ---- */
+    ::-webkit-scrollbar { width: 8px; background: #f5f0e8; }
+    ::-webkit-scrollbar-thumb { background: #c8c0b4; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+
+    <!-- floating stickers -->
+    <div class="hero-deco" style="top:2rem; left:2rem; transform:rotate(-15deg)">
+      <span data-sticker="sparkles" data-color="#f7c948" data-size="3.5rem"></span>
+    </div>
+    <div class="hero-deco" style="top:1.5rem; right:3rem; transform:rotate(10deg)">
+      <span data-sticker="star" data-color="#e85d4a" data-size="2.8rem"></span>
+    </div>
+    <div class="hero-deco" style="bottom:5rem; left:1.5rem; transform:rotate(-8deg)">
+      <span data-sticker="flower" data-color="#4cb878" data-size="4rem"></span>
+    </div>
+    <div class="hero-deco" style="bottom:4rem; right:2rem; transform:rotate(20deg)">
+      <span data-sticker="heart" data-color="#f06292" data-size="2.5rem"></span>
+    </div>
+    <div class="hero-deco" style="top:35%; left:0.5rem; transform:rotate(-5deg)">
+      <span data-sticker="burst" data-color="#9c73c9" data-size="2rem"></span>
+    </div>
+    <div class="hero-deco" style="top:40%; right:0.5rem; transform:rotate(12deg)">
+      <span data-sticker="lightning" data-color="#f4845f" data-size="1.8rem"></span>
+    </div>
+
+    <h1 class="hero-title">scrawl</h1>
+    <p class="hero-sub">
+      make your website look like you drew it yourself&nbsp;✏️
+    </p>
+
+    <div class="hero-actions">
+      <a href="#install" class="sw-btn sw-btn-xl sw-btn-red">
+        <span data-sticker="lightning" data-color="white" data-size="1.1em"></span>
+        get started
+      </a>
+      <a href="#components" class="sw-btn sw-btn-xl sw-btn-ghost">
+        see the demo ↓
+      </a>
+    </div>
+
+    <div class="install-box">
+      <code>npm install scrawl-ui</code>
+    </div>
+
+  </header>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== WHAT IS IT ===== -->
+  <section class="section">
+    <h2 class="section-title sw-text-red">what is this?</h2>
+    <p class="section-sub">a complete handmade aesthetic for your website. not just wiggly borders — a full visual language.</p>
+
+    <div class="feature-grid">
+
+      <div class="sw-card sw-bg-yellow-light sw-shadow sw-shadow-yellow sw-tilt-l">
+        <div class="feature-icon">
+          <span data-sticker="circle" data-color="#f7c948" data-size="3rem"></span>
+        </div>
+        <h3>wobbly everything</h3>
+        <p>SVG displacement filters make any HTML element look hand-drawn. cards, buttons, borders — all slightly imperfect.</p>
+      </div>
+
+      <div class="sw-card sw-bg-blue-light sw-shadow sw-shadow-blue">
+        <div class="feature-icon">
+          <span data-sticker="sparkles" data-color="#5b9bd5" data-size="3rem"></span>
+        </div>
+        <h3>crayon colors</h3>
+        <p>a palette of slightly chalky, slightly warm colors. not flat hex codes — actual medium simulation.</p>
+      </div>
+
+      <div class="sw-card sw-bg-pink-light sw-shadow sw-shadow-pink sw-tilt-r">
+        <div class="feature-icon">
+          <span data-sticker="star" data-color="#f06292" data-size="3rem"></span>
+        </div>
+        <h3>doodle stickers</h3>
+        <p>stars, hearts, arrows, flowers, lightning — drop them anywhere with a data attribute. scatter them like you mean it.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== WOBBLE INTENSITY ===== -->
+  <section class="section" id="wobble">
+    <h2 class="section-title sw-text-blue">wobble intensity</h2>
+    <p class="section-sub">from "barely there" to "my kid made this" — four levels.</p>
+
+    <div class="wobble-grid">
+      <div class="wobble-card sw-wobble-1">
+        <div class="num sw-text-blue">1</div>
+        <div class="lbl">whisper</div>
+      </div>
+      <div class="wobble-card sw-wobble-2">
+        <div class="num sw-text-green">2</div>
+        <div class="lbl">doodle</div>
+      </div>
+      <div class="wobble-card sw-wobble-3">
+        <div class="num sw-text-orange">3</div>
+        <div class="lbl">sketch</div>
+      </div>
+      <div class="wobble-card sw-wobble-4">
+        <div class="num sw-text-red">4</div>
+        <div class="lbl">chaos</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== COMPONENTS ===== -->
+  <section class="section" id="components">
+    <h2 class="section-title sw-text-green">components</h2>
+    <p class="section-sub">everything you need. zero config. slap a class on it.</p>
+
+    <!-- BUTTONS -->
+    <div class="demo-label">buttons</div>
+    <div class="demo-row" style="margin-bottom:3rem">
+      <button class="sw-btn">default</button>
+      <button class="sw-btn sw-btn-red">coral red</button>
+      <button class="sw-btn sw-btn-blue">cornflower</button>
+      <button class="sw-btn sw-btn-green">leaf green</button>
+      <button class="sw-btn sw-btn-purple">lavender</button>
+      <button class="sw-btn sw-btn-pink">hot pink</button>
+      <button class="sw-btn sw-btn-ghost">ghost</button>
+    </div>
+    <div class="demo-row" style="margin-bottom:3rem">
+      <button class="sw-btn sw-btn-red sw-btn-sm">small</button>
+      <button class="sw-btn sw-btn-red">medium</button>
+      <button class="sw-btn sw-btn-red sw-btn-lg">large</button>
+      <button class="sw-btn sw-btn-red sw-btn-xl">extra large</button>
+    </div>
+
+    <!-- BADGES -->
+    <div class="demo-label">badges</div>
+    <div class="demo-row" style="margin-bottom:3rem">
+      <span class="sw-badge">default</span>
+      <span class="sw-badge sw-badge-red">new</span>
+      <span class="sw-badge sw-badge-green">done ✓</span>
+      <span class="sw-badge sw-badge-blue">in progress</span>
+      <span class="sw-badge sw-badge-purple">beta</span>
+      <span class="sw-badge sw-badge-pink">fave ♥</span>
+    </div>
+
+    <!-- CARDS -->
+    <div class="demo-label">cards</div>
+    <div class="feature-grid" style="margin-bottom:3rem">
+      <div class="sw-card sw-shadow sw-shadow-yellow">
+        <p class="sw-font-marker" style="font-size:1.1rem;margin-bottom:0.4rem">plain card</p>
+        <p class="sw-font-hand" style="color:#5a5248">add .sw-card to any div. pair with .sw-shadow for the raised look.</p>
+      </div>
+      <div class="sw-card sw-bg-blue-light sw-shadow sw-shadow-blue sw-wobble-3">
+        <p class="sw-font-marker" style="font-size:1.1rem;margin-bottom:0.4rem">more wobble</p>
+        <p class="sw-font-hand" style="color:#5a5248">.sw-wobble-3 pushes it further — great for accent cards.</p>
+      </div>
+      <div class="sw-card sw-bg-green-light sw-shadow sw-shadow-green sw-tilt-r">
+        <p class="sw-font-marker" style="font-size:1.1rem;margin-bottom:0.4rem">tilted</p>
+        <p class="sw-font-hand" style="color:#5a5248">.sw-tilt-r rotates 2°. .sw-tilt-l the other way. great for stickers.</p>
+      </div>
+    </div>
+
+    <!-- INPUTS -->
+    <div class="demo-label">inputs</div>
+    <div style="max-width:440px;margin-bottom:3rem">
+      <div class="sw-field" style="margin-bottom:1.5rem">
+        <label class="sw-label">your name</label>
+        <input class="sw-input" type="text" placeholder="Mia Chen">
+      </div>
+      <div class="sw-field" style="margin-bottom:1.5rem">
+        <label class="sw-label">message</label>
+        <textarea class="sw-textarea" rows="3" placeholder="write something nice..."></textarea>
+      </div>
+    </div>
+
+    <!-- CHECKBOXES -->
+    <div class="demo-label">checkboxes &amp; radio</div>
+    <div class="sw-stack" style="max-width:280px;margin-bottom:0">
+      <label class="sw-checkbox-label">
+        <input class="sw-checkbox" type="checkbox" checked>
+        draw every day
+      </label>
+      <label class="sw-checkbox-label">
+        <input class="sw-checkbox" type="checkbox">
+        post on instagram
+      </label>
+      <label class="sw-checkbox-label">
+        <input class="sw-checkbox" type="checkbox" checked>
+        make it weird
+      </label>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== COLORS ===== -->
+  <section class="section" id="colors">
+    <h2 class="section-title sw-text-purple">crayon colors</h2>
+    <p class="section-sub">slightly chalky, slightly warm. like real pigment.</p>
+
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#e85d4a"></div>
+        <div class="swatch-name">red</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#f4845f"></div>
+        <div class="swatch-name">orange</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#f7c948"></div>
+        <div class="swatch-name">yellow</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#8bbf4a"></div>
+        <div class="swatch-name">lime</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#4cb878"></div>
+        <div class="swatch-name">green</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#38b2ac"></div>
+        <div class="swatch-name">teal</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#5b9bd5"></div>
+        <div class="swatch-name">blue</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#7986cb"></div>
+        <div class="swatch-name">indigo</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#9c73c9"></div>
+        <div class="swatch-name">purple</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#f06292"></div>
+        <div class="swatch-name">pink</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#ffab91"></div>
+        <div class="swatch-name">peach</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#a1887f"></div>
+        <div class="swatch-name">brown</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== STICKERS ===== -->
+  <section class="section" id="stickers">
+    <h2 class="section-title sw-text-orange">stickers</h2>
+    <p class="section-sub">add <code style="font-family:'Patrick Hand',cursive;background:#fde8e5;padding:0.1em 0.4em;border-radius:3px">data-sticker="name"</code> anywhere. size and color via data attributes.</p>
+
+    <div class="sticker-grid">
+      <div class="sticker-item">
+        <span data-sticker="star"       data-color="#f7c948" data-size="3.5rem"></span>
+        <span>star</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="heart"      data-color="#f06292" data-size="3.5rem"></span>
+        <span>heart</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="sparkles"   data-color="#5b9bd5" data-size="3.5rem"></span>
+        <span>sparkles</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="flower"     data-color="#4cb878" data-size="3.5rem"></span>
+        <span>flower</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="burst"      data-color="#e85d4a" data-size="3.5rem"></span>
+        <span>burst</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="arrow"      data-color="#9c73c9" data-size="3.5rem"></span>
+        <span>arrow</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="lightning"  data-color="#f4845f" data-size="3.5rem"></span>
+        <span>lightning</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="wave"       data-color="#38b2ac" data-size="3.5rem"></span>
+        <span>wave</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="circle"     data-color="#e85d4a" data-size="3.5rem"></span>
+        <span>circle</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="check"      data-color="#4cb878" data-size="3.5rem"></span>
+        <span>check</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="pin"        data-color="#f06292" data-size="3.5rem"></span>
+        <span>pin</span>
+      </div>
+      <div class="sticker-item">
+        <span data-sticker="cloud"      data-color="#7986cb" data-size="3.5rem"></span>
+        <span>cloud</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== IN THE WILD ===== -->
+  <section class="section" id="example">
+    <h2 class="section-title sw-text-pink">in the wild</h2>
+    <p class="section-sub">here's a full artist profile card — every element is scrawl.</p>
+
+    <div class="profile-wrap">
+      <div style="position:relative">
+
+        <!-- decorative stickers outside the card -->
+        <div style="position:absolute;top:-1.5rem;right:-1.5rem;transform:rotate(15deg)">
+          <span data-sticker="star" data-color="#f7c948" data-size="2.5rem"></span>
+        </div>
+        <div style="position:absolute;bottom:-1rem;left:-1.5rem;transform:rotate(-10deg)">
+          <span data-sticker="flower" data-color="#4cb878" data-size="2.5rem"></span>
+        </div>
+
+        <div class="profile-card sw-shadow sw-shadow-pink">
+
+          <div style="position:absolute;top:0.75rem;right:0.75rem">
+            <span class="sw-badge sw-badge-pink">✦ open for commissions</span>
+          </div>
+
+          <div class="profile-avatar sw-wobble-2">M</div>
+
+          <div class="profile-name">Mia Chen</div>
+          <div class="profile-role sw-font-hand">illustrator · print maker · cat person</div>
+
+          <!-- social icons row -->
+          <div style="display:flex;justify-content:center;gap:0.9rem;margin:0.6rem 0">
+            <span data-icon="instagram" data-size="1.3em" data-color="#f06292" data-wobble="1" title="@mia.makes"></span>
+            <span data-icon="pinterest" data-size="1.3em" data-color="#e85d4a" data-wobble="1" title="mia.chen"></span>
+            <span data-icon="youtube"   data-size="1.3em" data-color="#5b9bd5" data-wobble="1" title="MiaMakes"></span>
+            <span data-icon="globe"     data-size="1.3em" data-color="#38b2ac" data-wobble="1" title="miachen.art"></span>
+          </div>
+
+          <hr class="sw-divider">
+
+          <p class="profile-bio">
+            i make colorful stuff that's a little weird and a lot happy.
+            based in seoul, shipping worldwide 🌸
+          </p>
+
+          <div class="profile-tags">
+            <span class="sw-badge sw-badge-yellow" style="display:inline-flex;align-items:center;gap:0.3em">
+              <span data-icon="brush" data-size="0.9em" data-color="#2a2520"></span>risograph
+            </span>
+            <span class="sw-badge sw-badge-blue" style="display:inline-flex;align-items:center;gap:0.3em">
+              <span data-icon="bookmark" data-size="0.9em" data-color="white"></span>zines
+            </span>
+            <span class="sw-badge sw-badge-green" style="display:inline-flex;align-items:center;gap:0.3em">
+              <span data-icon="sparkle" data-size="0.9em" data-color="white"></span>stickers
+            </span>
+            <span class="sw-badge sw-badge-purple" style="display:inline-flex;align-items:center;gap:0.3em">
+              <span data-icon="image" data-size="0.9em" data-color="white"></span>prints
+            </span>
+          </div>
+
+          <div class="profile-links">
+            <a href="#" class="sw-btn sw-btn-red sw-btn-sm">
+              <span data-icon="bag" data-size="1em" data-color="white"></span>
+              shop
+            </a>
+            <a href="#" class="sw-btn sw-btn-blue sw-btn-sm">
+              <span data-icon="instagram" data-size="1em" data-color="white"></span>
+              follow
+            </a>
+            <a href="#" class="sw-btn sw-btn-ghost sw-btn-sm">
+              <span data-icon="mail" data-size="1em" data-color="#2a2520"></span>
+              contact
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== INSTALL ===== -->
+  <section class="section" id="install">
+    <h2 class="section-title sw-text-teal">get it</h2>
+    <p class="section-sub">zero build step. drop in two files and you're done.</p>
+
+    <div style="max-width:600px">
+
+      <div class="demo-label" style="margin-bottom:0.5rem">npm</div>
+      <div class="code-block" style="margin-bottom:1.5rem">
+        <pre><span class="kw">npm</span> install scrawl-ui
+
+<span class="cm">// in your JS entry</span>
+<span class="kw">import</span> <span class="st">'scrawl-ui/scrawl.css'</span>
+<span class="kw">import</span> <span class="st">'scrawl-ui/scrawl.js'</span></pre>
+      </div>
+
+      <div class="demo-label" style="margin-bottom:0.5rem">CDN / plain HTML</div>
+      <div class="code-block" style="margin-bottom:1.5rem">
+        <pre><span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span> <span class="at">href</span>=<span class="st">"scrawl.css"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;script</span> <span class="at">src</span>=<span class="st">"scrawl.js"</span> <span class="at">defer</span><span class="tg">&gt;&lt;/script&gt;</span></pre>
+      </div>
+
+      <div class="demo-label" style="margin-bottom:0.5rem">use it</div>
+      <div class="code-block">
+        <pre><span class="cm">&lt;!-- wobbly card --&gt;</span>
+<span class="tg">&lt;div</span> <span class="at">class</span>=<span class="st">"sw-card sw-shadow sw-tilt-r"</span><span class="tg">&gt;</span>
+  hello world
+<span class="tg">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- button --&gt;</span>
+<span class="tg">&lt;button</span> <span class="at">class</span>=<span class="st">"sw-btn sw-btn-red"</span><span class="tg">&gt;</span>click me<span class="tg">&lt;/button&gt;</span>
+
+<span class="cm">&lt;!-- sticker anywhere --&gt;</span>
+<span class="tg">&lt;span</span> <span class="at">data-sticker</span>=<span class="st">"star"</span> <span class="at">data-color</span>=<span class="st">"#f7c948"</span> <span class="at">data-size</span>=<span class="st">"2em"</span><span class="tg">&gt;&lt;/span&gt;</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== ICON PACK ===== -->
+  <section class="section" id="icons">
+    <h2 class="section-title sw-text-teal">icon pack</h2>
+    <p class="section-sub">
+      65+ hand-drawn icons. search by vibe —
+      <code style="font-family:'Patrick Hand',cursive;background:#dff2e9;padding:0.1em 0.4em;border-radius:3px">"social photo"</code>,
+      <code style="font-family:'Patrick Hand',cursive;background:#fde8dc;padding:0.1em 0.4em;border-radius:3px">"money"</code>,
+      <code style="font-family:'Patrick Hand',cursive;background:#deeaf8;padding:0.1em 0.4em;border-radius:3px">"instagram"</code>
+      — all work.
+    </p>
+
+    <!-- search bar -->
+    <div style="max-width:480px;margin-bottom:2rem">
+      <div class="sw-field sw-wobble-1">
+        <label class="sw-label">search icons</label>
+        <input class="sw-input" id="icon-search" type="text" placeholder="try: social, money, arrow, music…" autocomplete="off">
+      </div>
+      <p id="icon-count" class="sw-font-hand" style="font-size:0.88rem;color:#8a8278;margin-top:0.5rem"></p>
+    </div>
+
+    <!-- icon grid -->
+    <div id="icon-grid" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"></div>
+
+    <!-- usage example -->
+    <div style="max-width:560px;margin-top:2.5rem">
+      <div class="demo-label" style="margin-bottom:0.5rem">usage</div>
+      <div class="code-block">
+        <pre><span class="cm">&lt;!-- link icons.js after scrawl.js --&gt;</span>
+<span class="tg">&lt;script</span> <span class="at">src</span>=<span class="st">"icons.js"</span><span class="tg">&gt;&lt;/script&gt;</span>
+
+<span class="cm">&lt;!-- basic --&gt;</span>
+<span class="tg">&lt;span</span> <span class="at">data-icon</span>=<span class="st">"instagram"</span><span class="tg">&gt;&lt;/span&gt;</span>
+
+<span class="cm">&lt;!-- with size, color, wobble --&gt;</span>
+<span class="tg">&lt;span</span> <span class="at">data-icon</span>=<span class="st">"dollar"</span>
+      <span class="at">data-size</span>=<span class="st">"2.5em"</span>
+      <span class="at">data-color</span>=<span class="st">"#4cb878"</span>
+      <span class="at">data-wobble</span>=<span class="st">"2"</span><span class="tg">&gt;&lt;/span&gt;</span>
+
+<span class="cm">// JS search</span>
+<span class="fn">scrawl.icons.search</span>(<span class="st">'social photo'</span>)
+<span class="cm">// → ['instagram','camera','image',...]</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== SCRAPBOOK COMPONENTS ===== -->
+  <section class="section" id="scrapbook">
+    <h2 class="section-title" style="filter:url(#sw-f2)">scrapbook kit</h2>
+    <p class="section-sub">sticky notes, washi tape, torn edges, spiral binding — the whole thing.</p>
+
+    <!-- STICKY NOTES -->
+    <div class="demo-label">sticky notes</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;margin-bottom:2.5rem">
+      <div class="sw-sticky" style="width:180px">
+        <strong style="font-family:'Permanent Marker',cursive;display:block;margin-bottom:0.4rem">to-do:</strong>
+        ship the redesign<br>
+        buy oat milk<br>
+        call mum 📞
+      </div>
+      <div class="sw-sticky sw-sticky-pink" style="width:180px">
+        <div style="font-family:'Permanent Marker',cursive;font-size:1.1rem;margin-bottom:0.3rem">ideas ✦</div>
+        risograph zine<br>
+        new color system<br>
+        sketchbook vol.8
+      </div>
+      <div class="sw-sticky sw-sticky-blue sw-sticky-lined" style="width:180px">
+        <div style="font-family:'Caveat',cursive;font-weight:700;font-size:1.1rem;margin-bottom:0.4rem">meeting notes</div>
+        client wants pink<br>
+        logo by friday<br>
+        revisions: 2
+      </div>
+      <div class="sw-sticky sw-sticky-green" style="width:150px;transform:rotate(2deg)">
+        <div style="font-size:1.6rem;text-align:center;margin-bottom:0.2rem">🎉</div>
+        <div style="font-family:'Permanent Marker',cursive;text-align:center">shipped!</div>
+      </div>
+    </div>
+
+    <!-- WASHI TAPE -->
+    <div class="demo-label">washi tape</div>
+    <div style="display:flex;flex-direction:column;gap:0.6rem;max-width:420px;margin-bottom:2.5rem">
+      <div class="sw-washi sw-washi-yellow sw-washi-dots"></div>
+      <div class="sw-washi sw-washi-pink sw-washi-stripes"></div>
+      <div class="sw-washi sw-washi-blue"></div>
+      <div class="sw-washi sw-washi-green sw-washi-hatch"></div>
+      <div class="sw-washi sw-washi-purple sw-washi-zigzag"></div>
+      <div class="sw-washi sw-washi-mint"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:2.5rem">
+      <span class="sw-tape-strip">default</span>
+      <span class="sw-tape-strip sw-tape-strip-pink">pink</span>
+      <span class="sw-tape-strip sw-tape-strip-blue">blue</span>
+      <span class="sw-tape-strip sw-tape-strip-green">green</span>
+      <span class="sw-tape-strip sw-tape-strip-white">white</span>
+      <span class="sw-tape-strip sw-tape-strip-mint">mint</span>
+    </div>
+
+    <!-- SPEECH BUBBLES -->
+    <div class="demo-label">speech bubbles</div>
+    <div style="display:flex;flex-wrap:wrap;gap:2.5rem;align-items:flex-end;margin-bottom:3rem;padding-bottom:1rem">
+      <div class="sw-speech-bubble" style="max-width:180px">
+        omg this component is so cute
+      </div>
+      <div class="sw-speech-bubble sw-speech-bubble-yellow sw-speech-bubble-r" style="max-width:180px">
+        no cap it actually slaps
+      </div>
+      <div class="sw-speech-bubble sw-speech-bubble-pink" style="max-width:200px">
+        <strong style="font-family:'Permanent Marker',cursive">pro tip:</strong><br>
+        add <code style="font-family:inherit;background:rgba(0,0,0,0.08);padding:0 0.3em;border-radius:3px">sw-wobble</code> for extra hand-drawn vibes
+      </div>
+    </div>
+
+    <!-- STARBURST -->
+    <div class="demo-label">starburst labels</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;margin-bottom:2.5rem">
+      <div class="sw-starburst sw-starburst-sm">new!</div>
+      <div class="sw-starburst">sale<br>50%</div>
+      <div class="sw-starburst sw-starburst-lg sw-starburst-pink">best<br>seller</div>
+      <div class="sw-starburst sw-starburst-xl sw-starburst-green">free<br>ship</div>
+      <div class="sw-starburst sw-starburst-purple">hot</div>
+      <div class="sw-starburst sw-starburst-red">wow!</div>
+    </div>
+
+    <!-- RATING -->
+    <div class="demo-label">rating badges</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;margin-bottom:2.5rem">
+      <div class="sw-rating sw-rating-sm"><span class="sw-rating-num">7</span><span class="sw-rating-label">ok</span></div>
+      <div class="sw-rating"><span class="sw-rating-num">8.5</span><span class="sw-rating-label">great</span></div>
+      <div class="sw-rating sw-rating-lg sw-rating-pink"><span class="sw-rating-num">9</span><span class="sw-rating-label">fire</span></div>
+      <div class="sw-rating sw-rating-green"><span class="sw-rating-num">10</span><span class="sw-rating-label">goat</span></div>
+    </div>
+
+    <!-- STAMP FRAME -->
+    <div class="demo-label">stamp frames</div>
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin-bottom:2.5rem">
+      <div class="sw-stamp" style="width:120px;text-align:center">
+        <div data-sticker="heart" data-color="#e84c4c" data-size="3rem"></div>
+        <div style="font-family:'Permanent Marker',cursive;font-size:0.8rem;margin-top:0.2rem">LOVE</div>
+      </div>
+      <div class="sw-stamp sw-shadow" style="background:#fff9c4;width:130px;text-align:center">
+        <div style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em">VIP</div>
+        <div style="font-family:'Caveat',cursive;font-size:0.8rem;color:#5a5248">access granted</div>
+      </div>
+      <div class="sw-stamp" style="background:#d8f3d8;width:110px;text-align:center">
+        <div data-sticker="check" data-color="#4cb878" data-size="2.5rem"></div>
+        <div style="font-family:'Caveat',cursive;font-size:0.82rem;font-weight:700;color:#2a6a44">APPROVED</div>
+      </div>
+    </div>
+
+    <!-- POLAROID -->
+    <div class="demo-label">polaroids</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;margin-bottom:2.5rem">
+      <div class="sw-polaroid sw-tilt-l" style="width:160px">
+        <div class="sw-polaroid-img" style="background:linear-gradient(135deg,#ffd6e0,#fff9c4);display:flex;align-items:center;justify-content:center">
+          <div data-sticker="flower" data-color="#f06292" data-size="3rem"></div>
+        </div>
+        <div class="sw-polaroid-caption">summer 2024</div>
+      </div>
+      <div class="sw-polaroid" style="width:180px">
+        <div class="sw-polaroid-img" style="background:linear-gradient(135deg,#d6ecff,#ede6f7);display:flex;align-items:center;justify-content:center">
+          <div data-sticker="star" data-color="#5b9bd5" data-size="3rem"></div>
+        </div>
+        <div class="sw-polaroid-caption">tokyo trip ✨</div>
+      </div>
+      <div class="sw-polaroid sw-tilt-r" style="width:160px">
+        <div class="sw-polaroid-img" style="background:linear-gradient(135deg,#d8f3d8,#fff9c4);display:flex;align-items:center;justify-content:center">
+          <div data-sticker="burst" data-color="#4cb878" data-size="3rem"></div>
+        </div>
+        <div class="sw-polaroid-caption">launch day!</div>
+      </div>
+    </div>
+
+    <!-- NOTEBOOK + SPIRAL -->
+    <div class="demo-label">notebook page + spiral binding</div>
+    <div class="sw-spiral-binding sw-notebook sw-shadow" style="max-width:460px;margin-bottom:2.5rem">
+      <p style="padding-top:0.2rem"><strong>March 15 —</strong> started the new scrawl component kit today. sticky notes, washi tape, torn edges. this is going to be so fun.</p>
+      <p style="margin-top:1.75rem">also need to remember to water my plants. they're looking a bit sad.</p>
+    </div>
+
+    <!-- RECEIPT -->
+    <div class="demo-label">receipt paper</div>
+    <div class="sw-receipt sw-shadow" style="max-width:280px;margin-bottom:2.5rem">
+      <div class="sw-receipt-title">🧾 SCRAWL CO.</div>
+      <hr class="sw-receipt-line">
+      <div class="sw-receipt-row"><span>Wobble filters</span><span>x4</span></div>
+      <div class="sw-receipt-row"><span>Sticky notes</span><span>∞</span></div>
+      <div class="sw-receipt-row"><span>Stickers</span><span>x11</span></div>
+      <div class="sw-receipt-row"><span>Icons</span><span>x65</span></div>
+      <hr class="sw-receipt-line">
+      <div class="sw-receipt-total"><span>TOTAL</span><span>free ✦</span></div>
+      <div style="text-align:center;margin-top:0.5rem;font-size:0.78rem;opacity:0.5">thank u for using scrawl</div>
+    </div>
+
+    <!-- INDEX CARD -->
+    <div class="demo-label">index cards</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.2rem;margin-bottom:2.5rem">
+      <div class="sw-index-card sw-shadow" style="max-width:280px">
+        <strong style="font-family:'Permanent Marker',cursive">Brand Identity</strong><br>
+        Logo + color system + type guidelines.<br>
+        Starting from $3,200.
+      </div>
+      <div class="sw-index-card sw-shadow" style="max-width:280px">
+        <strong style="font-family:'Permanent Marker',cursive">Illustration</strong><br>
+        Character design, editorial, pattern.<br>
+        Starting from $850.
+      </div>
+    </div>
+
+    <!-- TEXT EFFECTS -->
+    <div class="demo-label">text effects</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;margin-bottom:2.5rem">
+      <div style="font-family:'Bangers',cursive;font-size:3rem;letter-spacing:0.05em;filter:url(#sw-f2)" class="sw-text-shadow-hard">BOLD!</div>
+      <div style="font-family:'Bangers',cursive;font-size:3rem;letter-spacing:0.05em;filter:url(#sw-f2);color:#f06292" class="sw-text-outline-color">OUTLINE</div>
+      <div style="font-family:'Bangers',cursive;font-size:3rem;filter:url(#sw-f1)" class="sw-text-gradient-rainbow">RAINBOW</div>
+      <div style="font-family:'Permanent Marker',cursive;font-size:2rem;filter:url(#sw-f2)" class="sw-text-shadow-yellow">shadow</div>
+    </div>
+
+    <!-- ARC TEXT -->
+    <div class="demo-label">arc text (JS-warped)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin-bottom:1rem">
+      <span
+        data-arc-text="made with love ✦"
+        data-arc-radius="100"
+        data-arc-size="22px"
+        data-arc-font="'Permanent Marker', cursive"
+        data-arc-color="#e84c4c"
+        style="filter:url(#sw-f1)">made with love ✦</span>
+      <span
+        data-arc-text="scrawl ui kit ★"
+        data-arc-radius="80"
+        data-arc-size="20px"
+        data-arc-font="'Bangers', cursive"
+        data-arc-color="#5b9bd5"
+        data-arc-flip="1"
+        style="filter:url(#sw-f1)">scrawl ui kit ★</span>
+    </div>
+  </section>
+
+  <div class="wavy-rule"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div style="display:flex;justify-content:center;gap:1rem;margin-bottom:1rem">
+      <span data-sticker="star"     data-color="#f7c948" data-size="2rem" class="sw-float" style="--sw-float-rot:-5deg"></span>
+      <span data-sticker="heart"    data-color="#f06292" data-size="2rem" class="sw-float" style="--sw-float-rot:0deg;animation-delay:0.3s"></span>
+      <span data-sticker="flower"   data-color="#4cb878" data-size="2rem" class="sw-float" style="--sw-float-rot:8deg;animation-delay:0.6s"></span>
+      <span data-sticker="sparkles" data-color="#5b9bd5" data-size="2rem" class="sw-float" style="--sw-float-rot:-3deg;animation-delay:0.9s"></span>
+      <span data-sticker="burst"    data-color="#9c73c9" data-size="2rem" class="sw-float" style="--sw-float-rot:5deg;animation-delay:1.2s"></span>
+    </div>
+    <p style="margin-bottom:0.4rem">
+      <strong class="sw-font-marker" style="font-size:1.2rem">scrawl</strong>
+      &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; made with love + too many SVG filters
+    </p>
+    <p>go make something weird ✏️</p>
+  </footer>
+
+  <script src="scrawl.js"></script>
+  <script src="icons.js"></script>
+  <script>
+    // ── Icon search demo ──────────────────────────────────────────────────
+    var COLORS = [
+      '#e85d4a','#f4845f','#f7c948','#4cb878','#38b2ac',
+      '#5b9bd5','#9c73c9','#f06292','#a1887f','#7986cb'
+    ];
+
+    function renderIconGrid(names) {
+      var grid = document.getElementById('icon-grid');
+      var count = document.getElementById('icon-count');
+      while (grid.firstChild) grid.removeChild(grid.firstChild);
+
+      names.forEach(function (name, i) {
+        var color = COLORS[i % COLORS.length];
+
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:0.4rem;width:72px;cursor:pointer';
+
+        var iconHost = document.createElement('div');
+        iconHost.dataset.icon   = name;
+        iconHost.dataset.size   = '2.2rem';
+        iconHost.dataset.color  = color;
+        iconHost.dataset.wobble = '1';
+        iconHost.style.cssText  = 'display:flex;align-items:center;justify-content:center;width:52px;height:52px';
+
+        var label = document.createElement('span');
+        label.textContent = name;
+        label.style.cssText = 'font-family:Caveat,cursive;font-size:0.72rem;color:#5a5248;text-align:center;word-break:break-word;line-height:1.2';
+
+        wrap.appendChild(iconHost);
+        wrap.appendChild(label);
+        grid.appendChild(wrap);
+
+        // copy name to clipboard on click
+        wrap.addEventListener('click', function () {
+          var el = document.createElement('textarea');
+          el.value = 'data-icon="' + name + '"';
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+          label.textContent = 'copied!';
+          setTimeout(function () { label.textContent = name; }, 1200);
+        });
+      });
+
+      // initialise the newly added [data-icon] elements
+      if (window.scrawl && window.scrawl.icons) {
+        window.scrawl.icons.init(grid);
+      }
+
+      if (count) {
+        count.textContent = names.length + ' icon' + (names.length !== 1 ? 's' : '') + '  ·  click to copy attribute';
+      }
+    }
+
+    function initIconDemo() {
+      if (!window.scrawl || !window.scrawl.icons) {
+        setTimeout(initIconDemo, 50);
+        return;
+      }
+      var all = window.scrawl.icons.all();
+      renderIconGrid(all);
+
+      var input = document.getElementById('icon-search');
+      if (input) {
+        input.addEventListener('input', function () {
+          var q = this.value.trim();
+          var results = q ? window.scrawl.icons.search(q) : all;
+          renderIconGrid(results);
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initIconDemo);
+    } else {
+      initIconDemo();
+    }
+  </script>
+
+</body>
+</html>
